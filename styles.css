@@ -24,6 +24,7 @@ a {
   height: 90px;
   border-bottom: 1px solid #eee;
   background: #fff;
+  position: relative;
 }
 
 .header-inner {
@@ -46,6 +47,38 @@ a {
   color: #0b1220;
   font-size: 0.95rem;
   font-weight: 500;
+}
+
+/* MOBILE MENU TOGGLE */
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-menu-toggle span {
+  width: 24px;
+  height: 3px;
+  background: #0b1220;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
 }
 
 /* BUTTONS */
@@ -811,6 +844,45 @@ a {
 
 @media (max-width: 768px) {
 
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .header .btn {
+    display: none;
+  }
+
+  .nav {
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    visibility: hidden;
+  }
+
+  .nav.active {
+    max-height: 500px;
+    padding: 20px;
+    visibility: visible;
+  }
+
+  .nav a {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .nav a:last-child {
+    border-bottom: none;
+  }
+
   .page-hero {
     padding: 70px 0 50px;
   }
@@ -855,55 +927,6 @@ a {
     width: 100%;
     max-width: 280px;
   }
-}
-
-
-/* FOOTER */
-
-.footer {
-  background: #07101f;
-  color: white;
-  padding-top: 70px;
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 3rem;
-}
-
-.footer-logo {
-  width: 220px;
-}
-
-.footer h4 {
-  margin-bottom: 1rem;
-  font-size: 1rem;
-}
-
-.footer a {
-  display: block;
-  color: rgba(255, 255, 255, 0.75);
-  margin-bottom: 0.8rem;
-}
-
-.footer-bottom {
-  text-align: center;
-  padding: 2rem 0;
-  margin-top: 3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
-}
-
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-  .nav,
-  .header .btn {
-    display: none;
-  }
 
   .hero {
     padding: 70px 0;
@@ -934,10 +957,6 @@ a {
   }
 
   .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-inner {
     grid-template-columns: 1fr;
   }
 
