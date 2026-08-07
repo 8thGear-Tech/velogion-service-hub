@@ -916,9 +916,9 @@ a {
   }
 
   .hero h1 {
-    text-align: left;
+    text-align: center;
     max-width: 100%;
-    font-size: 1.6rem;
+    font-size: 1.19rem;
     font-weight: 300;
   }
 
